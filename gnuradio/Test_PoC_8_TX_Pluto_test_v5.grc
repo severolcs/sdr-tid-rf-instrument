@@ -1,0 +1,396 @@
+options:
+  parameters: {author: Lucas, catch_exceptions: 'True', category: '[GRC Hier Blocks]', cmake_opt: '', comment: '', copyright: '', description: '', gen_cmake: 'On', gen_linking: dynamic, generate_options: qt_gui, hier_block_src_path: '.:', id: poc8_txrx_v5, max_nouts: '0', output_language: python, placement: '(0,0)', qt_qss_theme: '', realtime_scheduling: '', run: 'True', run_command: '{python} -u {filename}', run_options: prompt, sizing_mode: fixed, thread_safe_setters: '', title: 'PoC 8 - TX/RX Pluto v5 (Pluto TX over UDP, campaign cycle)', window_size: '(1000,1000)'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [8, 8]
+    rotation: 0
+    state: enabled
+blocks:
+- name: baud
+  id: variable
+  parameters: {comment: '', value: '1200'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [32, 656.0]
+    rotation: 0
+    state: enabled
+- name: ch_rate
+  id: variable
+  parameters: {comment: '', value: samp_rate/decim}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [32, 744.0]
+    rotation: 0
+    state: enabled
+- name: decim
+  id: variable
+  parameters: {comment: '', value: '50'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [152, 568.0]
+    rotation: 0
+    state: enabled
+- name: fsk_dev
+  id: variable
+  parameters: {comment: '', value: '1200'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [136, 656.0]
+    rotation: 0
+    state: enabled
+- name: lo_freq
+  id: variable
+  parameters: {comment: '', value: '438055000'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [256, 568.0]
+    rotation: 0
+    state: enabled
+- name: samp_rate
+  id: variable
+  parameters: {comment: '', value: 1.0e6}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [32, 568.0]
+    rotation: 0
+    state: enabled
+- name: sps
+  id: variable
+  parameters: {comment: '', value: ch_rate/baud}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [256, 648.0]
+    rotation: 0
+    state: enabled
+- name: tx_amp
+  id: variable
+  parameters: {comment: '', value: '0.5'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [488, 1104.0]
+    rotation: 0
+    state: enabled
+- name: tx_atten
+  id: variable_qtgui_range
+  parameters: {comment: '', gui_hint: '', label: TX attenuation (dB), min_len: '200', orient: QtCore.Qt.Horizontal, rangeType: float, start: '0', step: '0.25', stop: '89.75', value: '0', widget: counter_slider}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [232, 1096.0]
+    rotation: 0
+    state: enabled
+- name: xlate_freq
+  id: variable
+  parameters: {comment: '', value: -50e3-300}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [240, 752.0]
+    rotation: 0
+    state: enabled
+- name: abas
+  id: qtgui_tab_widget
+  parameters: {alias: '', comment: '', gui_hint: '', label0: '"WideBand"', label1: '"ShortBand"', label10: Tab 10, label11: Tab 11, label12: Tab 12, label13: Tab 13, label14: Tab 14, label15: Tab 15, label16: Tab 16, label17: Tab 17, label18: Tab 18, label19: Tab 19, label2: '"Binary x Time"', label3: Tab 3, label4: Tab 4, label5: Tab 5, label6: Tab 6, label7: Tab 7, label8: Tab 8, label9: Tab 9, num_tabs: '3'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [440, 516.0]
+    rotation: 0
+    state: true
+- name: analog_quadrature_demod_cf_0
+  id: analog_quadrature_demod_cf
+  parameters: {affinity: '', alias: '', comment: '', gain: ch_rate/(2*math.pi*fsk_dev), maxoutbuf: '0', minoutbuf: '0'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [776, 228.0]
+    rotation: 0
+    state: enabled
+- name: analog_sig_source_x_0
+  id: analog_sig_source_x
+  parameters: {affinity: '', alias: '', amp: '1', comment: '', freq: xlate_freq + tx_df, maxoutbuf: '0', minoutbuf: '0', offset: '0', phase: '0', samp_rate: samp_rate, showports: 'False', type: complex, waveform: analog.GR_COS_WAVE}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1312, 1224.0]
+    rotation: 0
+    state: enabled
+- name: blocks_char_to_float_0
+  id: blocks_char_to_float
+  parameters: {affinity: '', alias: '', comment: '', maxoutbuf: '0', minoutbuf: '0', scale: '1', vlen: '1'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1472, 436.0]
+    rotation: 180
+    state: enabled
+- name: blocks_file_sink_0
+  id: blocks_file_sink
+  parameters: {affinity: '', alias: '', append: 'False', comment: '', file: '''bits_'' + datetime.now().strftime(''%Y%m%d_%H%M%S'') + ''.bin''', type: byte, unbuffered: 'False', vlen: '1'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1400, 516.0]
+    rotation: 180
+    state: true
+- name: blocks_message_debug_0
+  id: blocks_message_debug
+  parameters: {affinity: '', alias: '', comment: '', en_uvec: 'True', log_level: info}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1904, 532.0]
+    rotation: 0
+    state: disabled
+- name: blocks_multiply_xx_0
+  id: blocks_multiply_xx
+  parameters: {affinity: '', alias: '', comment: '', maxoutbuf: '0', minoutbuf: '0', num_inputs: '2', type: complex, vlen: '1'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1640, 1100.0]
+    rotation: 0
+    state: enabled
+- name: dc_blocker_xx_0
+  id: dc_blocker_xx
+  parameters: {affinity: '', alias: '', comment: '', length: '512', long_form: 'True', maxoutbuf: '0', minoutbuf: '0', type: ff}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1032, 216.0]
+    rotation: 0
+    state: true
+- name: digital_binary_slicer_fb_0
+  id: digital_binary_slicer_fb
+  parameters: {affinity: '', alias: '', comment: '', maxoutbuf: '0', minoutbuf: '0'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1672, 192.0]
+    rotation: 0
+    state: true
+- name: digital_correlate_access_code_tag_xx_0
+  id: digital_correlate_access_code_tag_xx
+  parameters: {access_code: '00011010110011111111110000011101', affinity: '', alias: '', comment: '', maxoutbuf: '0', minoutbuf: '0', tagname: '"packet_len"', threshold: '2', type: byte}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1872, 156.0]
+    rotation: 0
+    state: true
+- name: digital_symbol_sync_xx_1
+  id: digital_symbol_sync_xx
+  parameters: {affinity: '', alias: '', comment: '', constellation: digital.constellation_bpsk().base(), damping: '1.0', loop_bw: '0.04', max_dev: '0.05', maxoutbuf: '0', minoutbuf: '0', nfilters: '128', osps: '1', pfb_mf_taps: '[]', resamp_type: digital.IR_MMSE_8TAP, sps: sps, ted_gain: '1.0', ted_type: digital.TED_ZERO_CROSSING, type: ff}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1240, 148.0]
+    rotation: 0
+    state: true
+- name: epy_block_0
+  id: epy_block
+  parameters: {_source_code: "\"\"\"\nEmbedded Python Block - TX Pluto (PoC6)\n\nGenerates, inside the flowgraph, 2GFSK bursts identical to those of the Si4468 and delivers a\ncontinuous stream of complex samples to the PlutoSDR Sink (zeros between bursts).\n\nFrame (same as the Si4468 firmware):\n    preamble (n_preambulo bytes 0xAA) | sync 0x1ACFFC1D | 64 B with PN9 | 1 tail byte\n    2GFSK, NRZ: bit 1 -> +deviation, MSB first, Gaussian filter BT\n\nTwo modes of operation (may coexist):\n  1) Automatic: reads `arquivo` (one 64-character line per packet) and transmits one\n     packet every `periodo` s, starting at line `inicio`. The period is exact, counted in\n     samples (Pluto clock). modo_auto=False disables it.\n  2) By message (port 'cmd'), e.g. from a UDP Socket PDU: PDU with 64 ASCII bytes,\n     optionally prefixed by \"T:\". The packet is queued and sent as soon as the\n     current burst ends.\n\nParameters that can change while the flowgraph runs (GRC updates the attribute):\n    amplitude (0..1), offset_hz, periodo, modo_auto, atten_db and df_hz (logged only)\n\nReal-time synthesis: each burst is generated in chunks inside work(), only for the\nrequested samples (continuous phase). No long one-shot modulation: the flowgraph does not stall\nand the Pluto does not underrun (\"U\"). Use a large Buffer size in the PlutoSDR Sink\n(e.g. 262144) for margin.\n\nLog: <arquivo_csv>_<YYYYMMDD_HHMMSS>.csv, one line per burst:\n    t_epoch, t_iso, n_tx, id, origem (auto/cmd), amostra_ini, dur_ms, amplitude,\n    offset_hz, payload_ascii\nt_epoch is the estimated on-air start time = time at which the samples were\nhanded to the Sink + latencia_s (GNU Radio and Pluto buffers).\n\"\"\"\nimport collections\nimport csv\nimport os\nimport time\nfrom datetime import datetime\n\nimport numpy as np\nimport pmt\nfrom gnuradio import gr\n\nSYNC = bytes.fromhex(\"1ACFFC1D\")\n\n\ndef pn9(n, seed=0x1FF):\n    \"\"\"PN9 whitening (x^9 + x^5 + 1), the same used by the Si4468.\"\"\"\n    k, out = seed, []\n    for _ in range(n):\n        out.append(k & 0xFF)\n        for _ in range(8):\n            k = (k >> 1) | (((k ^ (k >> 5)) & 1) << 8)\n    return bytes(out)\n\n\ndef quadro(payload, n_preambulo=16, whitening=True):\n    \"\"\"On-air bytes: preamble + sync + payload (with PN9) + 1 tail byte.\"\"\"\n    if whitening:\n        payload = bytes(a ^ b for a, b in zip(payload, pn9(len(payload))))\n    return bytes([0xAA] * n_preambulo) + SYNC + payload + b\"\\xAA\"\n\n\ndef modular_gfsk(dados, fs, baud, desvio, bt, offset_hz=0.0, rampa_bits=2.0, sps_int=32):\n    \"\"\"Complex samples (unit amplitude) of one 2GFSK burst.\n\n    The instantaneous frequency is computed at sps_int samples/bit (cheap Gaussian\n    filter), interpolated to fs and integrated into phase. Works with non-integer fs/baud.\n    \"\"\"\n    bits = np.unpackbits(np.frombuffer(dados, np.uint8))           # MSB first\n    nrz = np.repeat(2.0 * bits - 1.0, sps_int)\n    # Gaussian filter: sigma (in bits) = sqrt(ln 2) / (2 pi BT)\n    sig = np.sqrt(np.log(2.0)) / (2.0 * np.pi * bt) * sps_int\n    k = np.arange(-int(4 * sig) - 1, int(4 * sig) + 2)\n    g = np.exp(-0.5 * (k / sig) ** 2)\n    g /= g.sum()\n    freq_lento = np.convolve(nrz, g, mode=\"same\") * desvio          # Hz\n    n_bits = len(bits)\n    n = int(round(n_bits / baud * fs))\n    t_bits = np.arange(n) * baud / fs                                # time in bits\n    t_lento = (np.arange(len(freq_lento)) + 0.5) / sps_int\n    f_inst = np.interp(t_bits, t_lento, freq_lento) + offset_hz\n    fase = 2.0 * np.pi * np.cumsum(f_inst) / fs\n    s = np.exp(1j * fase).astype(np.complex64)\n    # amplitude ramp (raised cosine) at the start and at the end\n    nr = int(rampa_bits / baud * fs)\n    if nr > 0 and 2 * nr < n:\n        r = 0.5 - 0.5 * np.cos(np.pi * np.arange(nr) / nr)\n        s[:nr] *= r\n        s[-nr:] *= r[::-1]\n    return s\n\n\nclass Rajada:\n    \"\"\"Generates a 2GFSK burst in chunks (continuous phase across chunks).\"\"\"\n\n    def __init__(self, dados, fs, baud, desvio, bt, offset_hz, amplitude,\n                 rampa_bits=2.0, sps_int=32):\n        bits = np.unpackbits(np.frombuffer(dados, np.uint8))\n        nrz = np.repeat(2.0 * bits - 1.0, sps_int)\n        sig = np.sqrt(np.log(2.0)) / (2.0 * np.pi * bt) * sps_int\n        k = np.arange(-int(4 * sig) - 1, int(4 * sig) + 2)\n        g = np.exp(-0.5 * (k / sig) ** 2)\n        g /= g.sum()\n        self.f_lento = np.convolve(nrz, g, mode=\"same\") * desvio\n        self.t_lento = (np.arange(len(self.f_lento)) + 0.5) / sps_int\n        self.fs, self.baud, self.off = float(fs), float(baud), float(offset_hz)\n        self.amp = np.float32(amplitude)\n        self.n = int(round(len(bits) / baud * fs))\n        self.nr = int(rampa_bits / baud * fs)\n        self.pos = 0\n        self.fase = 0.0\n\n    def fim(self):\n        return self.pos >= self.n\n\n    def gerar(self, m):\n        m = min(m, self.n - self.pos)\n        idx = self.pos + np.arange(m)\n        f = np.interp(idx * (self.baud / self.fs), self.t_lento, self.f_lento) + self.off\n        fase = self.fase + (2.0 * np.pi / self.fs) * np.cumsum(f)\n        self.fase = float(fase[-1]) % (2.0 * np.pi)\n        s = np.exp(1j * fase).astype(np.complex64)\n        if self.nr > 0:\n            a = np.ones(m, np.float32)\n            ini = idx < self.nr\n            a[ini] = 0.5 - 0.5 * np.cos(np.pi * idx[ini] / self.nr)\n            fim = idx >= self.n - self.nr\n            a[fim] = 0.5 - 0.5 * np.cos(np.pi * (self.n - idx[fim]) / self.nr)\n            s *= a\n        self.pos += m\n        return s * self.amp\n\n\nclass blk(gr.sync_block):\n    \"\"\"TX Pluto: 2GFSK bursts identical to those of the Si4468 (automatic or by message)\"\"\"\n\n    def __init__(self, samp_rate=2e6, baud=1200.0, fsk_dev=1200.0, bt=0.5,\n                 offset_hz=-49.14e3, amplitude=0.5, n_preambulo=16, whitening=True,\n                 arquivo=\"mensagem_1000x64.txt\", modo_auto=True, periodo=1.0, inicio=1,\n                 n_pacotes=0, repetir=False, arquivo_csv=\"tx_pluto\", latencia_s=0.15,\n                 imprimir=True, atten_db=0.0, df_hz=0.0):\n        gr.sync_block.__init__(self, name=\"TX Pluto\", in_sig=None, out_sig=[np.complex64])\n        self.message_port_register_in(pmt.intern(\"cmd\"))\n        self.set_msg_handler(pmt.intern(\"cmd\"), self._cmd)\n\n        self.fs = float(samp_rate)\n        self.baud = float(baud)\n        self.fsk_dev = float(fsk_dev)\n        self.bt = float(bt)\n        self.offset_hz = float(offset_hz)\n        self.amplitude = float(amplitude)\n        self.n_preambulo = int(n_preambulo)\n        self.whitening = bool(whitening)\n        self.modo_auto = bool(modo_auto)\n        self.periodo = float(periodo)\n        self.repetir = bool(repetir)\n        self.latencia_s = float(latencia_s)\n        self.imprimir = bool(imprimir)\n        self.atten_db = float(atten_db)          # log only (connect to the same variable as the Pluto Sink)\n        self.df_hz = float(df_hz)                # log only: frequency offset applied outside the block\n\n        self.linhas = []\n        if arquivo and os.path.exists(arquivo):\n            with open(arquivo, encoding=\"ascii\") as f:\n                self.linhas = [l.rstrip(\"\\r\\n\") for l in f if l.strip()]\n            self.linhas = self.linhas[max(0, int(inicio) - 1):]\n            if n_pacotes:\n                self.linhas = self.linhas[:int(n_pacotes)]\n        elif arquivo and modo_auto:\n            print(f\"[TX Pluto] file not found: {arquivo} (automatic mode without packets)\")\n        self.i_linha = 0\n\n        self.fila = collections.deque()        # payloads from the 'cmd' port\n        self.atual = None                      # burst in progress\n        self.n_tx = 0\n        self.amostra = 0                       # number of samples already delivered\n        self.prox_auto = int(0.5 * self.fs)    # first automatic burst after 0.5 s\n\n        self._f = self._w = None\n        if arquivo_csv:\n            base, ext = os.path.splitext(arquivo_csv)\n            nome = f\"{base}_{datetime.now().strftime('%Y%m%d_%H%M%S')}{ext or '.csv'}\"\n            self._f = open(nome, \"w\", newline=\"\", encoding=\"utf-8\")\n            self._w = csv.writer(self._f)\n            self._w.writerow([\"t_epoch\", \"t_iso\", \"n_tx\", \"id\", \"origem\", \"amostra_ini\",\n                              \"dur_ms\", \"amplitude\", \"atten_db\", \"offset_hz\", \"df_hz\", \"payload_ascii\"])\n            self._f.flush()\n            print(\"[TX Pluto] writing to\", nome)\n\n    # ------------------------------------------------------------------\n    def _cmd(self, msg):\n        try:\n            dados = bytes(pmt.u8vector_elements(pmt.cdr(msg))) if pmt.is_pair(msg) \\\n                else bytes(pmt.u8vector_elements(msg))\n        except Exception:\n            try:\n                dados = pmt.symbol_to_string(msg).encode()\n            except Exception:\n                print(\"[TX Pluto] message ignored (unknown format)\")\n                return\n        dados = dados.strip()\n        if dados.startswith(b\"T:\"):\n            dados = dados[2:]\n        if len(dados) != 64:\n            print(f\"[TX Pluto] payload with {len(dados)} bytes (64 expected): ignored\")\n            return\n        self.fila.append(dados)\n\n    def _iniciar(self, payload, origem):\n        self.atual = Rajada(quadro(payload, self.n_preambulo, self.whitening), self.fs,\n                            self.baud, self.fsk_dev, self.bt, self.offset_hz, self.amplitude)\n        self.n_tx += 1\n        t = time.time() + self.latencia_s\n        ascii_ = payload.decode(\"ascii\", \"replace\")\n        if self._w:\n            self._w.writerow([f\"{t:.3f}\", datetime.fromtimestamp(t).isoformat(timespec=\"milliseconds\"),\n                              self.n_tx, ascii_[:4], origem, self.amostra,\n                              f\"{self.atual.n / self.fs * 1e3:.1f}\", self.amplitude, self.atten_db,\n                              self.offset_hz, self.df_hz, ascii_])\n            self._f.flush()\n        if self.imprimir:\n            print(f\"[TX Pluto] #{self.n_tx} {origem} {ascii_[:20]}\")\n\n    def _proximo(self):\n        \"\"\"Next packet (the 'cmd' queue has priority): (payload, origem) or None.\"\"\"\n        if self.fila:\n            return self.fila.popleft(), \"cmd\"\n        if self.modo_auto and self.linhas and self.amostra >= self.prox_auto:\n            if self.i_linha >= len(self.linhas):\n                if not self.repetir:\n                    return None\n                self.i_linha = 0\n            linha = self.linhas[self.i_linha]\n            self.i_linha += 1\n            self.prox_auto += int(round(self.periodo * self.fs))\n            return linha.encode(\"ascii\"), \"auto\"\n        return None\n\n    # ------------------------------------------------------------------\n    def work(self, input_items, output_items):\n        out = output_items[0]\n        n = len(out)\n        i = 0\n        while i < n:\n            if self.atual is None:\n                p = self._proximo()\n                if p is not None:\n                    self._iniciar(*p)\n            if self.atual is None:\n                m = n - i\n                if self.modo_auto and self.linhas and self.prox_auto > self.amostra:\n                    m = min(m, self.prox_auto - self.amostra)\n                out[i:i + m] = 0\n                i += m\n                self.amostra += m\n                continue\n            s = self.atual.gerar(n - i)\n            m = len(s)\n            out[i:i + m] = s\n            i += m\n            self.amostra += m\n            if self.atual.fim():\n                self.atual = None\n        return n\n\n    def stop(self):\n        if self._f:\n            self._f.close()\n        return True\n", affinity: '', alias: '', amplitude: tx_amp, arquivo: 'r"mensagem_1000x64.txt"',
+    arquivo_csv: 'r"tx_pluto.csv"', atten_db: tx_atten, baud: baud, bt: '0.5', comment: '', fsk_dev: fsk_dev, imprimir: 'False', inicio: '1', latencia_s: '0.2', maxoutbuf: '2048', minoutbuf: '0', modo_auto: 'False', n_pacotes: '1000', n_preambulo: '16', offset_hz: '0', periodo: '1.0', repetir: 'False', samp_rate: ch_rate, whitening: 'True', df_hz: tx_df}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1032, 888.0]
+    rotation: 0
+    state: true
+- name: epy_block_1
+  id: epy_block
+  parameters: {_source_code: "\"\"\"\nEmbedded Python Block - TID Packets (PoC6)\n\nInput: bits (one 0/1 byte each) from \"Correlate Access Code - Tag\", with the sync tags.\nFor each tag:\n  - finds the sync word with bit accuracy (searches +/-2 bits around the tag)\n  - counts the bit errors in the sync word (degradation indicator before packet loss)\n  - slices the next N bytes (MSB first)\n  - writes one CSV line and publishes the packet as a PDU on the 'pdus' port\n\nCSV: <base>_<YYYYMMDD_HHMMSS>_<NNN>.csv, at most pacotes_por_arquivo lines each\n(0 = no splitting). Nothing is overwritten. Columns:\n  t_epoch, t_iso, n_pacote, bit_offset, sync_err, id, payload_hex, payload_ascii\n  - bit_offset   : absolute index of the first payload bit at the Binary Slicer output\n                   (matches the raw-bit file of the File Sink)\n  - payload_hex  : the bytes AS RECEIVED over the air (whitened, if applicable)\n  - payload_ascii: the text after PN9 removal (if remover_pn9=True)\n  - id           : first 4 characters of the text (packet number, e.g. 0001)\nThe published PDU carries the bytes with PN9 already removed (when remover_pn9=True).\n\"\"\"\nimport csv\nimport os\nimport time\nfrom datetime import datetime\n\nimport numpy as np\nimport pmt\nfrom gnuradio import gr\n\n\nclass blk(gr.sync_block):\n    \"\"\"TID Packets: slices the payload after the sync, counts sync errors and writes a CSV\"\"\"\n\n    def __init__(self, tag_name=\"packet_len\", payload_bytes=64,\n                 access_code=\"00011010110011111111110000011101\",\n                 arquivo_csv=\"\", pacotes_por_arquivo=1000, imprimir=True, remover_pn9=True):\n        gr.sync_block.__init__(self, name=\"TID Packets\",\n                               in_sig=[np.uint8], out_sig=None)\n        self.message_port_register_out(pmt.intern(\"pdus\"))\n\n        self.tag_key = pmt.intern(tag_name)\n        self.n_bytes = int(payload_bytes)\n        self.n_bits = 8 * self.n_bytes\n        self.asm = np.array([int(c) for c in access_code.strip()], dtype=np.uint8)\n        self.l_asm = len(self.asm)\n        self.margem = 2                               # sync search within +/-2 bits\n        self.imprimir = bool(imprimir)\n        self.pn9 = self._pn9(self.n_bytes) if remover_pn9 else None\n\n        # bit history (absolute indices)\n        self.hist = np.zeros(0, np.uint8)\n        self.hist_ini = 0\n        self.pendentes = []                           # absolute offsets of the tags\n        self.n_pacote = 0\n\n        # CSV with rotation\n        self.arquivo_csv = arquivo_csv\n        self.por_arquivo = int(pacotes_por_arquivo)\n        self.campos = [\"t_epoch\", \"t_iso\", \"n_pacote\", \"bit_offset\", \"sync_err\",\n                       \"id\", \"payload_hex\", \"payload_ascii\"]\n        self._f = None\n        self._w = None\n        self.n_no_arquivo = 0\n        self.n_arquivo = 0\n        self.inicio = datetime.now().strftime(\"%Y%m%d_%H%M%S\")\n        if arquivo_csv:\n            self._novo_arquivo()\n\n    @staticmethod\n    def _pn9(n, seed=0x1FF):\n        \"\"\"PN9 whitening sequence (x^9 + x^5 + 1), the same used by the Si4468.\"\"\"\n        k, out = seed, []\n        for _ in range(n):\n            out.append(k & 0xFF)\n            for _ in range(8):\n                k = (k >> 1) | (((k ^ (k >> 5)) & 1) << 8)\n        return bytes(out)\n\n    # ------------------------------------------------------------------\n    def _novo_arquivo(self):\n        if self._f:\n            self._f.close()\n        base, ext = os.path.splitext(self.arquivo_csv)\n        ext = ext or \".csv\"\n        while True:\n            self.n_arquivo += 1\n            nome = f\"{base}_{self.inicio}_{self.n_arquivo:03d}{ext}\"\n            if not os.path.exists(nome):\n                break\n        self._f = open(nome, \"w\", newline=\"\", encoding=\"utf-8\")\n        self._w = csv.DictWriter(self._f, fieldnames=self.campos)\n        self._w.writeheader()\n        self._f.flush()\n        self.n_no_arquivo = 0\n        print(\"[TID Packets] writing to\", nome)\n\n    def _bits(self, ini, n):\n        \"\"\"n bits starting at absolute index ini (or None if outside the history).\"\"\"\n        a = ini - self.hist_ini\n        if a < 0 or a + n > len(self.hist):\n            return None\n        return self.hist[a:a + n]\n\n    # ------------------------------------------------------------------\n    def _processar(self, tag_off):\n        # The tag sits near the last bit of the sync word. Find the exact alignment:\n        # sync ending at tag_off + d (d in -margem..+margem) with the fewest errors.\n        melhor = None\n        for d in range(-self.margem, self.margem + 1):\n            fim = tag_off + d                          # index of the last sync bit\n            s = self._bits(fim - self.l_asm + 1, self.l_asm)\n            if s is None:\n                continue\n            e = int(np.count_nonzero(s != self.asm))\n            if melhor is None or e < melhor[0]:\n                melhor = (e, fim)\n        if melhor is None:\n            return\n        sync_err, fim = melhor\n        ini_payload = fim + 1\n        b = self._bits(ini_payload, self.n_bits)\n        if b is None:\n            return\n\n        bruto = np.packbits(b).tobytes()               # MSB first, as on air\n        dados = bytes(x ^ y for x, y in zip(bruto, self.pn9)) if self.pn9 else bruto\n        t = time.time()\n        self.n_pacote += 1\n        ascii_ = \"\".join(chr(c) if 32 <= c < 127 else \".\" for c in dados)\n        ident = ascii_[:4].replace(\",\", \"_\")\n\n        if self._w:\n            if self.por_arquivo and self.n_no_arquivo >= self.por_arquivo:\n                self._novo_arquivo()\n            self._w.writerow({\n                \"t_epoch\": f\"{t:.3f}\",\n                \"t_iso\": datetime.fromtimestamp(t).isoformat(timespec=\"milliseconds\"),\n                \"n_pacote\": self.n_pacote,\n                \"bit_offset\": ini_payload,\n                \"sync_err\": sync_err,\n                \"id\": ident,\n                \"payload_hex\": bruto.hex(),\n                \"payload_ascii\": ascii_,\n            })\n            self._f.flush()\n            self.n_no_arquivo += 1\n\n        meta = pmt.make_dict()\n        meta = pmt.dict_add(meta, pmt.intern(\"n_pacote\"), pmt.from_long(self.n_pacote))\n        meta = pmt.dict_add(meta, pmt.intern(\"sync_err\"), pmt.from_long(sync_err))\n        meta = pmt.dict_add(meta, pmt.intern(\"bit_offset\"), pmt.from_uint64(ini_payload))\n        meta = pmt.dict_add(meta, pmt.intern(\"t_epoch\"), pmt.from_double(t))\n        self.message_port_pub(pmt.intern(\"pdus\"),\n                              pmt.cons(meta, pmt.init_u8vector(len(dados), list(dados))))\n\n        if self.imprimir:\n            print(f\"[TID Packets] #{self.n_pacote} sync_err={sync_err} {ascii_[:32]}\")\n\n    # ------------------------------------------------------------------\n    def work(self, input_items, output_items):\n        x = input_items[0]\n        n = len(x)\n        if n == 0:\n            return 0\n        n0 = self.nitems_read(0)\n\n        if len(self.hist) == 0:\n            self.hist_ini = n0\n        self.hist = np.concatenate((self.hist, (x & 1).astype(np.uint8)))\n\n        for tag in self.get_tags_in_window(0, 0, n, self.tag_key):\n            self.pendentes.append(int(tag.offset))\n\n        # process the tags whose payload has fully arrived\n        fim_hist = self.hist_ini + len(self.hist)\n        restantes = []\n        for off in self.pendentes:\n            if off + self.margem + 1 + self.n_bits <= fim_hist:\n                self._processar(off)\n            else:\n                restantes.append(off)\n        self.pendentes = restantes\n\n        # drop old history (keep what is needed for pending tags and the sync)\n        guarda = self.l_asm + 2 * self.margem + 8\n        manter_desde = min([o - guarda for o in self.pendentes] + [fim_hist - guarda])\n        corte = manter_desde - self.hist_ini\n        if corte > 0:\n            self.hist = self.hist[corte:]\n            self.hist_ini += corte\n        return n\n\n    def stop(self):\n        if self._f:\n            self._f.close()\n        return True", access_code: '''00011010110011111111110000011101''', affinity: '', alias: '', arquivo_csv: '''pacotes_tid.csv''', comment: '', imprimir: 'False', maxoutbuf: '0', minoutbuf: '0', pacotes_por_arquivo: '1000', payload_bytes: '64', remover_pn9: 'True', tag_name: '''packet_len'''}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1880, 312.0]
+    rotation: 180
+    state: true
+- name: epy_block_6
+  id: epy_block
+  parameters: {_source_code: "\"\"\"\nEmbedded Python Block - Burst metrics (PoC6 / TID)\n\nPaste this code into a GRC \"Python Block\" (Embedded Python Block).\nInput: complex IQ AFTER the Frequency Xlating FIR (channel already centered and decimated).\n\nFor each TX burst detected by energy, computes:\n  - rssi_dbfs : mean burst power (dBFS, relative; Pluto gain must be FIXED)\n  - ruido_dbfs: noise floor estimated between bursts\n  - snr_db    : rssi - noise\n  - cfo_hz    : frequency offset (two-level estimator over the whole burst)\n  - cfo_pre_hz: frequency offset measured on the 1010... preamble only (balanced; less\n                sensitive to packet content -> use this one to track drift under TID)\n  - dev_hz    : frequency deviation (half the distance between the high and low levels)\n  - dev_p95_hz: 95th percentile of |f - CFO| (approx. peak deviation)\n  - rajada_ms : burst duration\n\nOutputs:\n  - message port 'metricas' (PMT dictionary -> connect to a Message Debug)\n  - JSON UDP datagram (127.0.0.1:udp_porta) read by the host script (0 disables)\n  - CSV line (arquivo_csv; empty disables), flushed after every burst.\n    Each run creates new files <base>_<YYYYMMDD_HHMMSS>_<NNN>.csv, with at most\n    rajadas_por_arquivo lines each (0 = no splitting). Nothing is overwritten.\n\"\"\"\nimport csv\nimport json\nimport os\nimport socket\nimport time\nfrom datetime import datetime\n\nimport numpy as np\nimport pmt\nfrom gnuradio import gr\n\n\nclass blk(gr.sync_block):\n    \"\"\"Burst metrics: RSSI, SNR, CFO, deviation and duration\"\"\"\n\n    def __init__(self, samp_rate=20000.0, limiar_db=10.0, hold_ms=20.0, min_ms=100.0,\n                 corte_bordas_ms=5.0, udp_porta=52002, arquivo_csv=\"\", preambulo_ms=90.0,\n                 rajadas_por_arquivo=1000):\n        gr.sync_block.__init__(self, name=\"Burst metrics\",\n                               in_sig=[np.complex64], out_sig=None)\n        self.message_port_register_out(pmt.intern(\"metricas\"))\n\n        self.fs = float(samp_rate)\n        self.limiar = 10 ** (limiar_db / 10.0)\n        self.bloco = max(1, int(round(self.fs / 1000.0)))       # decisions every ~1 ms\n        self.hold_blocos = max(1, int(round(hold_ms)))\n        self.min_amostras = int(self.fs * min_ms / 1000.0)\n        self.corte = int(self.fs * corte_bordas_ms / 1000.0)\n        self.n_pre = int(self.fs * preambulo_ms / 1000.0)\n\n        self.udp_porta = int(udp_porta)\n        self.sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM) if self.udp_porta else None\n\n        self.arquivo_csv = arquivo_csv\n        self.campos = [\"t_epoch\", \"t_iso\", \"n_rajada\", \"rajada_ms\", \"rssi_dbfs\",\n                       \"ruido_dbfs\", \"snr_db\", \"cfo_hz\", \"cfo_pre_hz\", \"dev_hz\", \"dev_p95_hz\"]\n        self._f = None\n        self._w = None\n        self.por_arquivo = int(rajadas_por_arquivo)     # 0 = a single file per run\n        self.n_no_arquivo = 0\n        self.n_arquivo = 0\n        self.inicio = datetime.now().strftime(\"%Y%m%d_%H%M%S\")\n        if arquivo_csv:\n            self._novo_arquivo()\n\n        self.prev = np.complex64(0)\n        self.resto_p = np.zeros(0, np.float32)\n        self.resto_f = np.zeros(0, np.float32)\n        self.ruido = None\n        self.em_rajada = False\n        self.abaixo = 0\n        self.buf_p = []\n        self.buf_f = []\n        self.n_rajada = 0\n\n    # ------------------------------------------------------------------\n    def _novo_arquivo(self):\n        \"\"\"Opens a new CSV: <base>_<run start>_<NNN>.csv (never overwrites).\"\"\"\n        if self._f:\n            self._f.close()\n        base, ext = os.path.splitext(self.arquivo_csv)\n        ext = ext or \".csv\"\n        while True:\n            self.n_arquivo += 1\n            nome = f\"{base}_{self.inicio}_{self.n_arquivo:03d}{ext}\"\n            if not os.path.exists(nome):\n                break\n        self._f = open(nome, \"w\", newline=\"\", encoding=\"utf-8\")\n        self._w = csv.DictWriter(self._f, fieldnames=self.campos)\n        self._w.writeheader()\n        self._f.flush()\n        self.n_no_arquivo = 0\n        print(\"[Metrics] writing to\", nome)\n\n    # ------------------------------------------------------------------\n    def _finalizar(self):\n        # drop the trailing \"hold\" blocks (no signal left)\n        p = np.concatenate(self.buf_p[:-self.hold_blocos] or [np.zeros(0, np.float32)])\n        f = np.concatenate(self.buf_f[:-self.hold_blocos] or [np.zeros(0, np.float32)])\n        self.buf_p, self.buf_f = [], []\n        n = len(p)\n        if n < self.min_amostras:\n            return\n        c = self.corte if n > 4 * self.corte else 0      # strip PA ramps at the edges\n        pp, ff = (p[c:n - c], f[c:n - c]) if c else (p, f)\n\n        # CFO and deviation from two levels (high/low): independent of the 1/0 balance\n        cfo = float(np.median(ff))\n        alto = baixo = cfo\n        for _ in range(5):\n            a, b = ff[ff > cfo], ff[ff <= cfo]\n            if len(a) == 0 or len(b) == 0:\n                break\n            alto, baixo = float(np.mean(a)), float(np.mean(b))\n            cfo = 0.5 * (alto + baixo)\n        dev = 0.5 * (alto - baixo)\n\n        # CFO on the preamble only (simple mean: the 1010... pattern is balanced)\n        fp = f[c:c + self.n_pre] if n > c + self.n_pre else ff\n        cfo_pre = float(np.mean(fp))\n        dev_p95 = float(np.percentile(np.abs(ff - cfo), 95))\n        rssi = 10 * np.log10(float(np.mean(pp)) + 1e-20)\n        ruido = 10 * np.log10(self.ruido + 1e-20) if self.ruido else float(\"nan\")\n        t = time.time()\n        self.n_rajada += 1\n\n        m = {\n            \"t_epoch\": round(t, 3),\n            \"t_iso\": datetime.fromtimestamp(t).isoformat(timespec=\"milliseconds\"),\n            \"n_rajada\": self.n_rajada,\n            \"rajada_ms\": round(1000.0 * n / self.fs, 1),\n            \"rssi_dbfs\": round(rssi, 2),\n            \"ruido_dbfs\": round(ruido, 2),\n            \"snr_db\": round(rssi - ruido, 2),\n            \"cfo_hz\": round(cfo, 1),\n            \"cfo_pre_hz\": round(cfo_pre, 1),\n            \"dev_hz\": round(dev, 1),\n            \"dev_p95_hz\": round(dev_p95, 1),\n        }\n\n        d = pmt.make_dict()\n        for k, v in m.items():\n            d = pmt.dict_add(d, pmt.intern(k),\n                             pmt.intern(v) if isinstance(v, str) else pmt.from_double(float(v)))\n        self.message_port_pub(pmt.intern(\"metricas\"), d)\n\n        if self.sock:\n            try:\n                self.sock.sendto(json.dumps(m).encode(), (\"127.0.0.1\", self.udp_porta))\n            except OSError:\n                pass\n        if self._w:\n            if self.por_arquivo and self.n_no_arquivo >= self.por_arquivo:\n                self._novo_arquivo()\n            self._w.writerow(m)\n            self._f.flush()\n            self.n_no_arquivo += 1\n\n    # ------------------------------------------------------------------\n    def work(self, input_items, output_items):\n        x = input_items[0]\n        n = len(x)\n        if n == 0:\n            return 0\n\n        # instantaneous power and frequency\n        p = (x.real * x.real + x.imag * x.imag).astype(np.float32)\n        xx = np.empty(n + 1, np.complex64)\n        xx[0] = self.prev\n        xx[1:] = x\n        f = (np.angle(xx[1:] * np.conj(xx[:-1])) * (self.fs / (2 * np.pi))).astype(np.float32)\n        self.prev = x[-1]\n\n        p = np.concatenate((self.resto_p, p))\n        f = np.concatenate((self.resto_f, f))\n        nb = len(p) // self.bloco\n        usados = nb * self.bloco\n        self.resto_p, self.resto_f = p[usados:], f[usados:]\n\n        for i in range(nb):\n            bp = p[i * self.bloco:(i + 1) * self.bloco]\n            bf = f[i * self.bloco:(i + 1) * self.bloco]\n            pm = float(np.mean(bp))\n\n            if self.ruido is None:\n                self.ruido = max(pm, 1e-20)\n                continue\n\n            acima = pm > self.ruido * self.limiar\n            if not self.em_rajada:\n                if acima:\n                    self.em_rajada = True\n                    self.abaixo = 0\n                    self.buf_p, self.buf_f = [bp], [bf]\n                else:\n                    self.ruido = 0.98 * self.ruido + 0.02 * max(pm, 1e-20)   # slow average of the floor\n            else:\n                self.buf_p.append(bp)\n                self.buf_f.append(bf)\n                self.abaixo = 0 if acima else self.abaixo + 1\n                if self.abaixo >= self.hold_blocos:\n                    self.em_rajada = False\n                    self._finalizar()\n        return n\n\n    def stop(self):\n        if self._f:\n            self._f.close()\n        return True", affinity: '', alias: '', arquivo_csv: '''metricas_rajada.csv''',
+    comment: '', corte_bordas_ms: '5', hold_ms: '20', limiar_db: '10', maxoutbuf: '0', min_ms: '100', minoutbuf: '0', preambulo_ms: '90', rajadas_por_arquivo: '1000', samp_rate: ch_rate, udp_porta: '52002'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [752, 512.0]
+    rotation: 0
+    state: enabled
+- name: freq_xlating_fir_filter_xxx_0
+  id: freq_xlating_fir_filter_xxx
+  parameters: {affinity: '', alias: '', center_freq: xlate_freq, comment: '', decim: decim, maxoutbuf: '0', minoutbuf: '0', samp_rate: samp_rate, taps: 'firdes.low_pass(1, samp_rate, 6e3, 2e3)', type: ccc}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [416, 192.0]
+    rotation: 0
+    state: true
+- name: iio_pluto_sink_0
+  id: iio_pluto_sink
+  parameters: {affinity: '', alias: '', attenuation1: tx_atten, bandwidth: '10000000', buffer_size: '65536', comment: '', cyclic: 'False', filter: '', filter_source: '''Auto''', fpass: '0', frequency: lo_freq, fstop: '0', len_tag_key: '', samplerate: int(samp_rate), type: fc32, uri: 'ip:192.168.2.1'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1816, 1020.0]
+    rotation: 0
+    state: true
+- name: iio_pluto_source_0
+  id: iio_pluto_source
+  parameters: {affinity: '', alias: '', bandwidth: '200000', bbdc: 'True', buffer_size: '32768', comment: '', filter: '', filter_source: '''Auto''', fpass: '0', frequency: lo_freq, fstop: '0', gain1: '''manual''', len_tag_key: '', manual_gain1: '15', maxoutbuf: '0', minoutbuf: '0', quadrature: 'True', rfdc: 'False', samplerate: int(samp_rate), type: fc32, uri: 'ip:192.168.2.1'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [56, 200.0]
+    rotation: 0
+    state: true
+- name: import_0
+  id: import
+  parameters: {alias: '', comment: '', imports: import math}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [240, 20.0]
+    rotation: 0
+    state: true
+- name: import_1
+  id: import
+  parameters: {alias: '', comment: '', imports: from datetime import datetime}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [376, 20.0]
+    rotation: 0
+    state: true
+- name: qtgui_freq_sink_x_0
+  id: qtgui_freq_sink_x
+  parameters: {affinity: '', alias: '', alpha1: '1.0', alpha10: '1.0', alpha2: '1.0', alpha3: '1.0', alpha4: '1.0', alpha5: '1.0', alpha6: '1.0', alpha7: '1.0', alpha8: '1.0', alpha9: '1.0', autoscale: 'False', average: '1.0', axislabels: 'True', bw: samp_rate, color1: '"blue"', color10: '"dark blue"', color2: '"red"', color3: '"green"', color4: '"black"', color5: '"cyan"', color6: '"magenta"', color7: '"yellow"', color8: '"dark red"', color9: '"dark green"', comment: '', ctrlpanel: 'True', fc: lo_freq, fftsize: '8192', freqhalf: 'True', grid: 'False', gui_hint: abas@0, label: Relative Gain, label1: '', label10: '''''', label2: '''''', label3: '''''', label4: '''''', label5: '''''', label6: '''''', label7: '''''', label8: '''''', label9: '''''', legend: 'True', maxoutbuf: '0', minoutbuf: '0', name: '"WideBand"', nconnections: '1', norm_window: 'False', showports: 'False', tr_chan: '0', tr_level: '0.0', tr_mode: qtgui.TRIG_MODE_FREE, tr_tag: '""', type: complex, units: dB, update_time: '0.10',
+    width1: '1', width10: '1', width2: '1', width3: '1', width4: '1', width5: '1', width6: '1', width7: '1', width8: '1', width9: '1', wintype: window.WIN_FLATTOP, ymax: '10', ymin: '-140'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [360, 372.0]
+    rotation: 0
+    state: disabled
+- name: qtgui_freq_sink_x_0_0
+  id: qtgui_freq_sink_x
+  parameters: {affinity: '', alias: '', alpha1: '1.0', alpha10: '1.0', alpha2: '1.0', alpha3: '1.0', alpha4: '1.0', alpha5: '1.0', alpha6: '1.0', alpha7: '1.0', alpha8: '1.0', alpha9: '1.0', autoscale: 'False', average: '1.0', axislabels: 'True', bw: samp_rate/100, color1: '"blue"', color10: '"dark blue"', color2: '"red"', color3: '"green"', color4: '"black"', color5: '"cyan"', color6: '"magenta"', color7: '"yellow"', color8: '"dark red"', color9: '"dark green"', comment: '', ctrlpanel: 'True', fc: lo_freq + xlate_freq, fftsize: '2048', freqhalf: 'True', grid: 'False', gui_hint: abas@1, label: Relative Gain, label1: '', label10: '''''', label2: '''''', label3: '''''', label4: '''''', label5: '''''', label6: '''''', label7: '''''', label8: '''''', label9: '''''', legend: 'True', maxoutbuf: '0', minoutbuf: '0', name: '"ShortBand"', nconnections: '1', norm_window: 'False', showports: 'False', tr_chan: '0', tr_level: '0.0', tr_mode: qtgui.TRIG_MODE_FREE, tr_tag: '""', type: complex, units: dB,
+    update_time: '0.10', width1: '1', width10: '1', width2: '1', width3: '1', width4: '1', width5: '1', width6: '1', width7: '1', width8: '1', width9: '1', wintype: window.WIN_BLACKMAN_hARRIS, ymax: '10', ymin: '-140'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [776, 344.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_time_sink_x_0
+  id: qtgui_time_sink_x
+  parameters: {affinity: '', alias: '', alpha1: '1.0', alpha10: '1.0', alpha2: '1.0', alpha3: '1.0', alpha4: '1.0', alpha5: '1.0', alpha6: '1.0', alpha7: '1.0', alpha8: '1.0', alpha9: '1.0', autoscale: 'False', axislabels: 'True', color1: blue, color10: dark blue, color2: red, color3: green, color4: black, color5: cyan, color6: magenta, color7: yellow, color8: dark red, color9: dark green, comment: '', ctrlpanel: 'True', entags: 'True', grid: 'False', gui_hint: abas@2, label1: Signal 1, label10: Signal 10, label2: Signal 2, label3: Signal 3, label4: Signal 4, label5: Signal 5, label6: Signal 6, label7: Signal 7, label8: Signal 8, label9: Signal 9, legend: 'True', marker1: '-1', marker10: '-1', marker2: '-1', marker3: '-1', marker4: '-1', marker5: '-1', marker6: '-1', marker7: '-1', marker8: '-1', marker9: '-1', name: '"Binary x Time"', nconnections: '1', size: 2048*8, srate: '1200', stemplot: 'False', style1: '1', style10: '1', style2: '1', style3: '1', style4: '1', style5: '1', style6: '1',
+    style7: '1', style8: '1', style9: '1', tr_chan: '0', tr_delay: '100', tr_level: '0.5', tr_mode: qtgui.TRIG_MODE_NORM, tr_slope: qtgui.TRIG_SLOPE_POS, tr_tag: '""', type: float, update_time: '0.10', width1: '1', width10: '1', width2: '1', width3: '1', width4: '1', width5: '1', width6: '1', width7: '1', width8: '1', width9: '1', ylabel: Amplitude, ymax: '1.2', ymin: '-0.2', yunit: '""'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1152, 400.0]
+    rotation: 180
+    state: enabled
+- name: rational_resampler_xxx_0
+  id: rational_resampler_xxx
+  parameters: {affinity: '', alias: '', comment: '', decim: '1', fbw: '0', interp: decim, maxoutbuf: '0', minoutbuf: '0', taps: '', type: ccc}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1352, 1048.0]
+    rotation: 0
+    state: enabled
+- name: tx_df
+  id: variable_qtgui_range
+  parameters: {comment: '', gui_hint: '', label: TX deviation (Hz), min_len: '200', orient: QtCore.Qt.Horizontal, rangeType: float, start: '-3000', step: '50', stop: '3000', value: '0', widget: counter_slider}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [432, 1096.0]
+    rotation: 0
+    state: enabled
+- name: network_socket_pdu_0
+  id: network_socket_pdu
+  parameters: {alias: '', comment: '', type: '"UDP_SERVER"', host: 127.0.0.1, port: '52010', mtu: '10000', tcp_no_delay: 'False', affinity: '', maxoutbuf: '0', minoutbuf: '0'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [732, 888.0]
+    rotation: 0
+    state: enabled
+- name: xmlrpc_server_0
+  id: xmlrpc_server
+  parameters: {alias: '', comment: '', addr: localhost, port: '8080'}
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [732, 1038.0]
+    rotation: 0
+    state: enabled
+connections:
+- [analog_quadrature_demod_cf_0, '0', dc_blocker_xx_0, '0']
+- [analog_sig_source_x_0, '0', blocks_multiply_xx_0, '1']
+- [blocks_char_to_float_0, '0', qtgui_time_sink_x_0, '0']
+- [blocks_multiply_xx_0, '0', iio_pluto_sink_0, '0']
+- [dc_blocker_xx_0, '0', digital_symbol_sync_xx_1, '0']
+- [digital_binary_slicer_fb_0, '0', blocks_char_to_float_0, '0']
+- [digital_binary_slicer_fb_0, '0', blocks_file_sink_0, '0']
+- [digital_binary_slicer_fb_0, '0', digital_correlate_access_code_tag_xx_0, '0']
+- [digital_correlate_access_code_tag_xx_0, '0', epy_block_1, '0']
+- [digital_symbol_sync_xx_1, '0', digital_binary_slicer_fb_0, '0']
+- [epy_block_0, '0', rational_resampler_xxx_0, '0']
+- [epy_block_1, pdus, blocks_message_debug_0, print]
+- [freq_xlating_fir_filter_xxx_0, '0', analog_quadrature_demod_cf_0, '0']
+- [freq_xlating_fir_filter_xxx_0, '0', epy_block_6, '0']
+- [freq_xlating_fir_filter_xxx_0, '0', qtgui_freq_sink_x_0_0, '0']
+- [iio_pluto_source_0, '0', freq_xlating_fir_filter_xxx_0, '0']
+- [iio_pluto_source_0, '0', qtgui_freq_sink_x_0, '0']
+- [rational_resampler_xxx_0, '0', blocks_multiply_xx_0, '0']
+- [network_socket_pdu_0, pdus, epy_block_0, cmd]
+metadata: {file_format: 1, grc_version: 3.10.8.0}
